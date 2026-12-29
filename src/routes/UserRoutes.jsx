@@ -1,6 +1,6 @@
 import { Navigate, Route } from "react-router-dom";
 import ProtectedRoute from "../auth/ProtectedRoute.jsx";
-import { AdminProfile, MyConsents, MyGrievanceDetail, MyGrievances, MyNotices, MySecurityReports, MyTasks, PrivacyNotices, PrivacySettings, RulesActs, UserDashboard, UserLayout } from "./lazyPages.js";
+import { AdminProfile, MyConsents, Notifications, MyGrievanceDetail, MyGrievances, MyNotices, MySecurityReports, MyTasks, PrivacyNotices, PrivacySettings, RulesActs, UserDashboard, UserLayout } from "./lazyPages.js";
 
 export default function userRoutes() {
     return (
@@ -13,6 +13,7 @@ export default function userRoutes() {
             }
         >
             <Route index element={<UserDashboard />} />
+            <Route path="notifications" element={<Notifications />} />
             <Route path="tasks" element={<MyTasks />} />
             <Route path="consent" element={<MyConsents />} />
             <Route path="notices" element={<MyNotices />} />

@@ -25,14 +25,17 @@ export async function registerUser({ name, email, organisation, phone, password 
     return { ok: true, data: res.data };
 }
 
-// Login is two steps now (the backend sends a 6-digit OTP to the user's email):
-// 1) POST /api/Auth/login        -> { otpRequired: true, message }  (401 { message } for a wrong password / disabled account)
-// 2) POST /api/Auth/verify-otp   -> { token }                       (401 { message: "Invalid or expired OTP" })
-// The backend sends the OTP e-mail (SMTP) before it answers /login, so allow more than the default 15 s.
+export async function verifyRegistrationOtp({ email, otp }) {
+    const res = await apiFetch("/api/Auth/verify-registration-otp", { method: "POST", auth: false, body: { email: email.trim().toLowerCase(), otp: otp.trim() } });
+    return res.ok ? { ok: true } : { ok: false, error: res.data?.message || res.error };
+}
+
+// Login is one step. OTP is used only for sign up and forgot password.
+// The backend can be slow to send OTP e-mails, so auth calls get a longer timeout.
 const AUTH_TIMEOUT_MS = 45000;
 const apiMessage = (data) => String(data?.message ?? data?.Message ?? data?.error ?? data?.Error ?? "").trim();
 
-export async function requestLoginOtp({ email, password }) {
+export async function loginUser({ email, password }) {
     const res = await apiFetch("/api/Auth/login", {
         method: "POST",
         auth: false,
@@ -50,38 +53,15 @@ export async function requestLoginOtp({ email, password }) {
         return { ok: false, error: apiMessage(res.data) || res.error };
     }
 
-    if (res.data?.otpRequired === false || res.data?.OtpRequired === false) {
-        return { ok: false, error: "The server did not ask for an OTP. Please contact your administrator." };
-    }
-    return { ok: true, message: apiMessage(res.data) || "OTP sent to your email address. Valid for 5 minutes." };
-}
-
-export async function verifyLoginOtp({ email, otp }) {
-    // The backend answers with a Set-Cookie (HttpOnly) - the browser keeps it, JavaScript never sees the token.
-    const res = await apiFetch("/api/Auth/verify-otp", {
-        method: "POST",
-        auth: false,
-        timeoutMs: AUTH_TIMEOUT_MS,
-        body: { email: email.trim().toLowerCase(), otp: String(otp).trim() },
-    });
-
-    if (!res.ok) {
-        if (res.status === 401) return { ok: false, error: apiMessage(res.data) || "Invalid or expired OTP." };
-        return { ok: false, error: apiMessage(res.data) || res.error };
-    }
-
-    // Ask the server who we are now that the cookie is set.
-    const me = await restoreSession();
-    if (!me) {
-        return { ok: false, error: "Login succeeded but the session could not be started. Check that cookies are allowed for this site and the backend allows this origin (CORS with credentials)." };
-    }
+    // The backend sets the HttpOnly session cookie on this response.
+    if (!(await restoreSession())) return { ok: false, error: "Login succeeded but the session could not be started. Check that cookies are allowed." };
     return { ok: true };
 }
 
 // Forgot password is two steps too (POST /api/Auth/forgot-password, then POST /api/Auth/reset-password):
 // 1) forgot-password -> 200 { otpRequired: true, message } | 400 { message: "No account found with this email address." | "Account is disabled." | ... }
 // 2) reset-password  -> 200 { success: true, message }     | 400 { message: "Invalid or expired OTP." | ... }
-// The reset OTP is valid for 10 minutes and is separate from the login OTP.
+// The reset OTP is valid for 10 minutes.
 export async function requestPasswordResetOtp({ email }) {
     const res = await apiFetch("/api/Auth/forgot-password", {
         method: "POST",

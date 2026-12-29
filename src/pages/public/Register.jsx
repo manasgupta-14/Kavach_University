@@ -2,7 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useMemo, useState } from "react";
 import AuthLayout, { Field, PasswordInput, SubmitButton } from "../../components/public/Authui.jsx";
 import { inputClass } from "../../components/public/authStyles.js";
-import { registerUser } from "../../auth/authStore.js";
+import { registerUser, verifyRegistrationOtp } from "../../auth/authStore.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^\+?[0-9\s-]{10,15}$/;
@@ -32,6 +32,9 @@ export default function Register() {
     const [formError, setFormError] = useState("");
     const [loading, setLoading] = useState(false);
     const [done, setDone] = useState(false);
+    const [needOtp, setNeedOtp] = useState(false);
+    const [otp, setOtp] = useState("");
+    const [otpError, setOtpError] = useState("");
 
     const score = useMemo(() => scorePassword(form.password), [form.password]);
     const level = LEVELS[score];
@@ -69,6 +72,14 @@ export default function Register() {
             setFormError(result.error);
             return;
         }
+        setNeedOtp(true);
+    };
+
+    const onOtp = async () => {
+        setLoading(true);
+        const result = await verifyRegistrationOtp({ email: form.email, otp });
+        setLoading(false);
+        if (!result.ok) return setOtpError(result.error);
         setDone(true);
         setTimeout(() => navigate("/login"), 1400);
     };
@@ -90,6 +101,13 @@ export default function Register() {
                 <div role="status" className="rounded-lg border border-ok/30 bg-ok/5 px-4 py-5 text-center">
                     <p className="text-sm font-semibold text-ok-ink">Account created</p>
                     <p className="mt-1 text-sm text-ink-3">Your workspace is ready. Taking you to sign in.</p>
+                </div>
+            ) : needOtp ? (
+                <div className="space-y-4">
+                    <p className="text-sm text-ink-3">Enter the OTP sent to {form.email}.</p>
+                    <input aria-label="OTP" inputMode="numeric" maxLength={6} value={otp} onChange={(e) => setOtp(e.target.value)} className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-ink" />
+                    {otpError && <p role="alert" className="text-sm text-red-600">{otpError}</p>}
+                    <button type="button" onClick={onOtp} disabled={loading || otp.trim().length < 6} className="pg-cta w-full rounded-lg px-4 py-2.5 text-sm font-semibold">Verify and create account</button>
                 </div>
             ) : (
                 <form onSubmit={onSubmit} noValidate className="space-y-5">

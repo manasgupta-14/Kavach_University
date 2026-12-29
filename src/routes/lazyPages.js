@@ -45,3 +45,9 @@ export const VendorDetail = lazy(() => import("../pages/admin/VendorDetail.jsx")
 export const Reports = lazy(() => import("../pages/admin/Reports.jsx"));
 export const Retention = lazy(() => import("../pages/admin/Retention.jsx"));
 export const DataConnectors = lazy(() => import("../pages/admin/DataConnectors.jsx"));
+export const Notifications = lazy(() => import("../pages/admin/Operations.jsx").then((m) => ({ default: m.Notifications })));
+export const ErasureTasks = lazy(() => import("../pages/admin/Operations.jsx").then((m) => ({ default: m.ErasureTasks })));
+export const ComplianceJobs = lazy(() => import("../pages/admin/Operations.jsx").then((m) => ({ default: m.ComplianceJobs })));
+export const CsvImport = lazy(() => import("../pages/admin/Operations.jsx").then((m) => ({ default: m.CsvImport })));
+export const DataGovernance = lazy(() => import("../pages/admin/Advanced.jsx").then((m) => ({ default: m.DataGovernance })));
+export const PrivacyTools = lazy(() => import("../pages/admin/Advanced.jsx").then((m) => ({ default: m.PrivacyTools })));

@@ -4,6 +4,11 @@ const ALL_ADMIN_SECTIONS = [
         items: [
             { to: "/dashboard", label: "Dashboard", icon: "grid", tone: "indigo", end: true },
             { to: "/dashboard/my-tasks", label: "My Tasks", icon: "clipboardCheck", tone: "violet", alert: "task" },
+            { to: "/dashboard/notifications", label: "Notifications", icon: "bell", tone: "sky" },
+            { to: "/dashboard/data-governance", label: "Data governance", icon: "shield", tone: "teal", perm: ["DataSource.View"] },
+            { to: "/dashboard/privacy-tools", label: "Privacy tools", icon: "key", tone: "indigo", perm: ["Audit.View"] },
+            { to: "/dashboard/erasure-tasks", label: "Erasure tasks", icon: "trash", tone: "orange", perm: ["ComplianceJob.View"] },
+            { to: "/dashboard/compliance-jobs", label: "Compliance jobs", icon: "tasks", tone: "violet", perm: ["ComplianceJob.View"] },
             { to: "/dashboard/reports", label: "Reports", icon: "barChart", tone: "teal", perm: ["Audit.View"] },
         ],
     },
@@ -43,7 +48,7 @@ const ALL_ADMIN_SECTIONS = [
             { to: "/dashboard/add-users", label: "Users", icon: "adduser", tone: "blue", perm: ["Users.View"] },
             { to: "/dashboard/staff", label: "Faculty & staff", icon: "users", tone: "violet", perm: ["Users.View"] },
             { to: "/dashboard/organisation", label: "Campuses & departments", icon: "building", tone: "sky", perm: ["OrgUnit.View"] },
-            { to: "/dashboard/imports", label: "Student import", icon: "upload", tone: "teal", alert: "import", perm: ["Import.View"] },
+            { to: "/dashboard/imports", label: "Student import", icon: "upload", tone: "teal", perm: ["Ingestion.View"] },
             { to: "/dashboard/roles", label: "Roles & permissions", icon: "key", tone: "amber", perm: ["Roles.Manage", "Roles.View"] },
             { to: "/dashboard/admin", label: "My profile", icon: "user", tone: "pink", profile: true },
         ],
@@ -79,6 +84,7 @@ export const USER_SECTIONS = [
         label: "My work",
         items: [
             { to: "/user/tasks", label: "My Tasks", icon: "clipboardCheck", tone: "violet", alert: "mytask" },
+            { to: "/user/notifications", label: "Notifications", icon: "bell", tone: "sky" },
             { to: "/user/consent", label: "My Consents", icon: "consent", tone: "blue" },
             { to: "/user/notices", label: "My notices", icon: "notice", tone: "orange", alert: "mynotice" },
             { to: "/user/reports", label: "My Security Reports", icon: "shieldAlert", tone: "red", alert: "myreport" },
