@@ -145,3 +145,7 @@ html[data-theme] .uh-root .uh-ico { color: #fff; background: #2456C5; }
   .uh-group { grid-template-columns: 17rem minmax(0, 1fr); gap: 2.5rem; }
   .uh-cards:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Getting started: one card per step */
+.uh-steps { gap: 1rem; }
+.uh-steps li { padding: 1.5rem; border-radius: 14px; background: var(--k-surface); border: 1px solid var(--k-line); border-top: 3px solid var(--k-brand); box-shadow: var(--k-shadow-sm); }

@@ -258,3 +258,47 @@ html[data-theme] body .pg-modal-dialog > :nth-child(2):last-child {
 @media (max-width: 639px) {
   .kv-topbar:has(.un-filter[data-open="true"]) + main { padding-top: 5.25rem; }
 }
+
+/* ===== Theme fixes: light stays light, dark is softer. Edit colours here. ===== */
+html[data-theme="dark"]:root[data-theme] {
+  --k-bg: #141B2D; --k-surface: #1C2540; --k-subtle: #27324F;
+  --k-line: #33405F; --k-line-strong: #475679;
+  --un-navy: #17213B; --un-navy-2: #22315A;
+}
+html[data-theme="dark"] body .kv-welcome { background-color: var(--k-surface); }
+
+/* Home hero and footer */
+html:not([data-theme="dark"]) .uh-hero { color: var(--k-ink); background: linear-gradient(168deg, #EAF1FF 20%, #D6E4FF 100%); }
+html:not([data-theme="dark"]) .uh-lede { color: var(--k-ink-2); }
+html:not([data-theme="dark"]) :is(.uh-hero, .uh-footer) .uh-btn.is-light { color: #fff; background: #2456C5; }
+html:not([data-theme="dark"]) :is(.uh-hero, .uh-footer) .uh-btn.is-outline { color: #1A3873; border-color: #2456C5; }
+html:not([data-theme="dark"]) .uh-footer { color: var(--k-ink); background: #EAF1FF; }
+html:not([data-theme="dark"]) .uh-footer :is(.uh-foot p, .uh-foot nav a, .uh-legal) { color: var(--k-ink-2); }
+html:not([data-theme="dark"]) .uh-foot { border-color: #C5D5F5; }
+html[data-theme] body:not([data-theme]) .uh-footer .kv-logo { color: inherit; }
+html:not([data-theme="dark"]) body :is(.uh-footer, .kv-side) .kv-logo.is-light { color: #101D3A; }
+html:not([data-theme="dark"]) body :is(.uh-footer, .kv-side) .kv-logo.is-light .kv-logo-sub { color: #2456C5; }
+
+/* Dashboard preview and university tree */
+html:not([data-theme="dark"]) .uh-frame-side { color: #1A3873; background: #EAF1FF; }
+html:not([data-theme="dark"]) :is(.uh-frame-logo, .uh-frame-link.is-on) { color: #101D3A; }
+html:not([data-theme="dark"]) .uh-root { color: #101D3A; background: #DCE8FF; border: 1px solid #B9CDF7; }
+html:not([data-theme="dark"]) .uh-root small { color: #3B4A6B; }
+
+/* App sidebar, greeting banner and sign-in panel */
+html:not([data-theme="dark"]) body .kv-side {
+  --k-ink: #101D3A; --k-ink-2: #27375C; --k-ink-3: #3B4A6B; --k-muted: #56678C; --k-faint: #6B7CA0;
+  --k-line: #D5E0F5; --k-subtle: #E6EEFF; --k-brand-ink: #2456C5; --k-side-active: #DCE8FF;
+  color: #101D3A; background: #F5F8FF;
+}
+html:not([data-theme="dark"]) body .kv-side :is(.kv-side-link, .kv-side-link.is-active, .un-campus b) { color: #101D3A; }
+html:not([data-theme="dark"]) body .kv-side :is(.kv-side-link .kv-side-ico, .un-campus small) { color: #4A5C85; }
+html:not([data-theme="dark"]) body .kv-side :is(.kv-side-link:hover, .un-campus, .kv-side-note) { background: #E6EEFF; }
+html:not([data-theme="dark"]) body .kv-welcome { color: #101D3A; background: linear-gradient(105deg, #EAF1FF, #D6E4FF); }
+html:not([data-theme="dark"]) body .kv-welcome :is(.kv-welcome-title, .kv-welcome-name, .kv-welcome-sub, .kv-welcome-meta, .kv-welcome-eyebrow) { color: #101D3A; }
+html:not([data-theme="dark"]) body .kv-welcome .kd-btn:not(.is-primary) { color: #1A3873; border-color: #2456C5; background: #fff; }
+html:not([data-theme="dark"]) body .kv-welcome .kd-btn.is-primary { color: #fff; background: #2456C5; }
+html:not([data-theme="dark"]) .un-auth-side { color: #101D3A; background: linear-gradient(170deg, #EAF1FF 20%, #D6E4FF); }
+html:not([data-theme="dark"]) .un-auth-copy li { color: #27375C; }
+html:not([data-theme="dark"]) body .un-auth-side .kv-logo.is-light { color: #101D3A; }
+html:not([data-theme="dark"]) body .un-auth-side .kv-logo.is-light .kv-logo-sub { color: #2456C5; }

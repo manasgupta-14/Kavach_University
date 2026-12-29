@@ -24,7 +24,7 @@ export async function raisePrivacyRequest({ dataPrincipalId, requestType, reques
 
 export async function getMyPrivacyRequests(dataPrincipalId) {
     if (!GUID_RE.test(String(dataPrincipalId ?? "").trim())) return { ok: false, status: 400, data: null, error: "Your account could not be identified. Please sign out and sign in again." };
-    const res = await apiFetch(`/api/PrivacyRequest/my-requests/${encodeURIComponent(dataPrincipalId)}`);
+    const res = await apiFetch("/api/PrivacyRequest/my-requests");
     return res.ok ? { ...res, data: asArray(res.data).map(normalizeRequest) } : res;
 }
 
