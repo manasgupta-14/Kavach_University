@@ -1,0 +1,338 @@
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-top: 5rem;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@supports (overflow: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.min-h-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+img,
+video,
+canvas,
+svg:not([width]):not(.h-3):not(.h-4):not(.h-5):not(.h-6) {
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+.pg-dash,
+.kx-main,
+.pg-dash main {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pg-dash main :is(.flex, .inline-flex)>.min-w-0,
+.pg-dash main .grid>* {
+  min-width: 0;
+}
+
+:is(h1, h2, h3, h4, h5, h6, p, li, td, th, dd, label, a, button) {
+  overflow-wrap: break-word;
+}
+
+:is(div, section):has(> table) {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  max-width: 100%;
+}
+
+pre,
+code {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+input,
+select,
+textarea,
+button {
+  max-width: 100%;
+  font-family: inherit;
+}
+
+input[type="search"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+button,
+[role="button"],
+select,
+summary {
+  touch-action: manipulation;
+}
+
+.kv-topbar {
+  padding-top: env(safe-area-inset-top, 0px);
+  min-height: 4rem;
+  flex-wrap: nowrap;
+}
+
+.kv-topbar>* {
+  flex-shrink: 0;
+}
+
+.kv-topbar>nav,
+.kv-topbar>label {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.pg-modal-backdrop {
+  padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+}
+
+.pg-modal-dialog {
+  max-width: min(100%, 42rem);
+}
+
+.pg-lang-btn {
+  white-space: nowrap;
+}
+
+.pg-lang-menu {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--color-surface, #fff);
+}
+
+.pg-lang-list {
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  .kv-topbar {
+    gap: 0.375rem;
+  }
+
+  .pg-lang-btn,
+  .pg-theme-btn {
+    height: 2.25rem;
+    min-width: 2.25rem;
+  }
+
+  .pg-lang-btn {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  .pg-dash main {
+    padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+    padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (max-width: 359px) {
+  .kv-topbar {
+    gap: 0.25rem;
+  }
+
+  .kv-topbar .kv-icon-btn,
+  .kv-topbar .pg-lang-btn,
+  .kv-topbar .pg-theme-btn {
+    height: 2rem;
+    min-width: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pg-lang-btn {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+@media (min-width: 1920px) {
+  .pg-dash main {
+    max-width: 1800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+
+/* ------------------------------------------------------------------
+   Motion
+   Short colour and shadow transitions on things people click, nothing else.
+   Anyone who asks their device for less motion gets none at all.
+------------------------------------------------------------------- */
+:is(a, button, summary, input, select, textarea, .kd-card, .pg-surface) {
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Responsive layout
+   Breakpoints follow Tailwind: sm 640, md 768, lg 1024, xl 1280.
+------------------------------------------------------------------- */
+
+/* Tables: scroll sideways inside their card instead of stretching the page. */
+.pg-dash main table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.pg-dash main :is(div, section):has(> table) {
+  scrollbar-width: thin;
+}
+
+/* Long words, IDs and emails never push the layout wider than the screen. */
+.pg-dash main :is(td, th, dd, .font-mono) {
+  overflow-wrap: anywhere;
+}
+
+/* Keyboard focus stays clearly visible. */
+:focus-visible {
+  outline: 2px solid var(--k-focus, #4f7cff);
+  outline-offset: 2px;
+}
+
+/* Phones (up to 639px) */
+@media (max-width: 639px) {
+  /* Summary tiles: two per row instead of one tall column. */
+  .pg-dash main .grid:has(> .kd-tile) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+
+  .pg-dash main .kd-tile {
+    padding: 0.875rem;
+  }
+
+  .pg-dash main .kd-tile .kd-big {
+    font-size: 1.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .pg-dash main .kd-tile .kd-ico {
+    display: none;
+  }
+
+  /* Page titles and section headers */
+  .pg-dash main h1 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+  }
+
+  /* Toolbars: buttons wrap onto their own row and share the width. */
+  .pg-dash main :is(.flex-wrap) > :is(button, a).inline-flex {
+    flex: 1 1 auto;
+  }
+
+  /* Tables: tighter cells, smaller text. */
+  .pg-dash main :is(th, td) {
+    padding-left: 0.625rem;
+    padding-right: 0.625rem;
+    font-size: 0.8125rem;
+  }
+
+  /* Dialogs use the full screen width and scroll inside. */
+  .pg-modal-dialog,
+  [role="dialog"] > div {
+    max-width: 100%;
+    max-height: calc(100dvh - 1.5rem);
+    overflow-y: auto;
+  }
+
+  /* Public pages */
+}
+
+/* Touch screens: comfortable tap targets. */
+@media (pointer: coarse) {
+  .pg-dash main :is(button, a.inline-flex, select) {
+    min-height: 2.5rem;
+  }
+
+  .pg-dash main input:is([type="checkbox"], [type="radio"]) {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+}
+
+/* Tablets (640px to 1023px) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .pg-dash main {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .pg-dash main .grid:has(> .kd-tile) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Print: plain pages for audit files. */
+@media print {
+  .kv-side,
+  .kx-side,
+  .kv-topbar,
+  .ap-fab {
+    display: none !important;
+  }
+
+  .kx-main {
+    padding-left: 0 !important;
+  }
+
+  body {
+    background: #fff !important;
+  }
+}
