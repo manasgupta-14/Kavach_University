@@ -1,7 +1,7 @@
 import { Navigate, Route } from "react-router-dom";
 import ProtectedRoute from "../auth/ProtectedRoute.jsx";
 import RouteGuard from "../auth/RouteGuard.jsx";
-import { AddUsers, AdminLayout, AdminProfile, AdminTasks, CsvImport, DataGovernance, PrivacyTools, ComplianceJobs, ErasureTasks, Notifications, Campaigns, Dashboard, DataConnectors, DataPrincipals, DpiaDetail, DpiaForm, DpiaList, GrievanceDetail, GrievanceList, ModulePage, NoticeEditor, Notices, OrgUnits, PrivacyRequestDetail, Purposes, Reports, Retention, RoleEditor, RolesPermissions, Staff, VendorDetail, Vendors } from "./lazyPages.js";
+import { AddUsers, AdminLayout, AdminProfile, AdminTasks, CsvImport, DataGovernance, PrivacyTools, ComplianceJobs, ErasureTasks, Notifications, Campaigns, Dashboard, DataConnectors, DataPrincipals, DpiaDetail, DpiaForm, DpiaList, GrievanceDetail, GrievanceList, ModulePage, NoticeEditor, Notices, OrgUnits, PrivacyRequestDetail, Purposes, Reports, Retention, RoleEditor, RolesPermissions, Staff, VendorDetail, Vendors, Training, TrainingDetail } from "./lazyPages.js";
 
 const MODULE_SLUGS = ["timeline", "consent", "notice", "rights-requests", "inventory", "breach", "checklist", "rules", "audit"];
 
@@ -47,6 +47,8 @@ export default function adminRoutes() {
             <Route path="dpia/new" element={<DpiaForm />} />
             <Route path="dpia/:id" element={<DpiaDetail />} />
             <Route path="vendors" element={<Vendors />} />
+            <Route path="training" element={<Training />} />
+            <Route path="training/:courseId" element={<TrainingDetail />} />
             <Route path="vendors/:vendorId" element={<VendorDetail />} />
             <Route path="rights-requests/:id" element={<PrivacyRequestDetail />} />
             {MODULE_SLUGS.map((slug) => (

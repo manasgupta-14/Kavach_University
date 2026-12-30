@@ -51,3 +51,5 @@ export const ComplianceJobs = lazy(() => import("../pages/admin/Operations.jsx")
 export const CsvImport = lazy(() => import("../pages/admin/Operations.jsx").then((m) => ({ default: m.CsvImport })));
 export const DataGovernance = lazy(() => import("../pages/admin/Advanced.jsx").then((m) => ({ default: m.DataGovernance })));
 export const PrivacyTools = lazy(() => import("../pages/admin/Advanced.jsx").then((m) => ({ default: m.PrivacyTools })));
+export const Training = lazy(() => import("../pages/admin/Training.jsx"));
+export const TrainingDetail = lazy(() => import("../pages/admin/TrainingDetail.jsx"));
