@@ -1,5 +1,10 @@
 
 const RULES = [
+    ["GET", "/api/Training/getall", "Training.View"],
+    ["GET", "/api/Training/getbyid/{id:guid}", "Training.View"],
+    ["POST", "/api/Training/create", "Training.Manage"],
+    ["PUT", "/api/Training/update/{id:guid}", "Training.Manage"],
+    ["POST", "/api/Training/publish/{id:guid}", "Training.Manage"],
     ["GET", "/api/Audit/logs", "Audit.View"],
     ["GET", "/api/ComplianceChecklist", "Audit.View"],
     ["GET", "/api/Reports/history", "Audit.View"],

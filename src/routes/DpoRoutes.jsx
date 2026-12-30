@@ -1,6 +1,6 @@
 import { Navigate, Route } from "react-router-dom";
 import ProtectedRoute from "../auth/ProtectedRoute.jsx";
-import { AdminProfile, DpiaDetail, DpiaList, DpoDashboard, DpoLayout, RulesActs, VendorDetail, Vendors } from "./lazyPages.js";
+import { AdminProfile, DpiaDetail, DpiaList, DpoDashboard, DpoLayout, RulesActs, VendorDetail, Vendors, Training, TrainingDetail } from "./lazyPages.js";
 
 export default function dpoRoutes() {
     return (
@@ -16,6 +16,8 @@ export default function dpoRoutes() {
             <Route path="dpia" element={<DpiaList />} />
             <Route path="dpia/:id" element={<DpiaDetail />} />
             <Route path="vendors" element={<Vendors />} />
+            <Route path="training" element={<Training />} />
+            <Route path="training/:courseId" element={<TrainingDetail />} />
             <Route path="vendors/:vendorId" element={<VendorDetail />} />
             <Route path="rules" element={<RulesActs />} />
             <Route path="profile" element={<AdminProfile />} />

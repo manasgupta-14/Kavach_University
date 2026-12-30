@@ -35,6 +35,7 @@ const ALL_ADMIN_SECTIONS = [
             { to: "/dashboard/breach", label: "Breach management", icon: "shieldAlert", tone: "red", alert: "breach", perm: ["Breaches.View"] },
             { to: "/dashboard/dpia", label: "DPIA", icon: "fileSearch", tone: "violet", alert: "dpia", perm: ["DPIA.View"] },
             { to: "/dashboard/vendors", label: "Vendors", icon: "shieldCheck", tone: "blue", perm: ["Vendor.View"] },
+            { to: "/dashboard/training", label: "Privacy training", icon: "book", tone: "blue", perm: ["Training.View"] },
             { to: "/dashboard/retention", label: "Retention & erasure", icon: "archive", tone: "orange", alert: "erasure", perm: ["RetentionPolicy.View"] },
             { to: "/dashboard/connectors", label: "Data connectors", icon: "link", tone: "sky", perm: ["RetentionPolicy.View"] },
             { to: "/dashboard/checklist", label: "Compliance checklist", icon: "checklist", tone: "green", perm: ["Audit.View"] },
@@ -115,6 +116,7 @@ export const DPO_SECTIONS = [
         items: [
             { to: "/dpo/dpia", label: "DPIA reviews", icon: "fileSearch", tone: "violet" },
             { to: "/dpo/vendors", label: "Vendors", icon: "shieldCheck", tone: "blue", perm: ["Vendor.View"] },
+            { to: "/dpo/training", label: "Privacy training", icon: "book", tone: "blue", perm: ["Training.View"] },
             { to: "/dpo/rules", label: "Rules & Acts", icon: "book", tone: "indigo" },
         ],
     },

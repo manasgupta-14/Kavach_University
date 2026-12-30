@@ -43,6 +43,8 @@ const SYSTEM_NAMES = new Map([
     ["Retention Policy Management::Manage Retention Policies", "RetentionPolicy.Manage"],
     ["Data Principal::View Data Principals", "DataPrincipal.View"],
     ["Data Principal::Manage Data Principals", "DataPrincipal.Manage"],
+    ["Privacy Training & Awareness::View Training Courses", "Training.View"],
+    ["Privacy Training & Awareness::Manage Training Courses", "Training.Manage"],
     ["Bulk Import::View Imports", "Import.View"],
     ["Bulk Import::Manage Imports", "Import.Manage"],
 ]);
