@@ -1,7 +1,7 @@
 import { Navigate, Route } from "react-router-dom";
 import ProtectedRoute from "../auth/ProtectedRoute.jsx";
 import RouteGuard from "../auth/RouteGuard.jsx";
-import { AddUsers, AdminLayout, AdminProfile, AdminTasks, CsvImport, DataGovernance, PrivacyTools, ComplianceJobs, ErasureTasks, Notifications, Campaigns, Dashboard, DataConnectors, DataPrincipals, DpiaDetail, DpiaForm, DpiaList, GrievanceDetail, GrievanceList, ModulePage, NoticeEditor, Notices, OrgUnits, PrivacyRequestDetail, Purposes, Reports, Retention, RoleEditor, RolesPermissions, Staff, VendorDetail, Vendors, Training, TrainingDetail } from "./lazyPages.js";
+import { AddUsers, AdminLayout, AdminProfile, AdminTasks, CsvImport, DataGovernance, PrivacyTools, ComplianceJobs, ErasureTasks, Notifications, Campaigns, Dashboard, DataConnectors, DataIngestion, ImportDetail, DataPrincipals, DpiaDetail, DpiaForm, DpiaList, GrievanceDetail, GrievanceList, ModulePage, NoticeEditor, Notices, OrgUnits, PrivacyRequestDetail, Purposes, Reports, Retention, RoleEditor, RolesPermissions, Staff, VendorDetail, Vendors, Training, TrainingDetail } from "./lazyPages.js";
 
 const MODULE_SLUGS = ["timeline", "consent", "notice", "rights-requests", "inventory", "breach", "checklist", "rules", "audit"];
 
@@ -21,6 +21,8 @@ export default function adminRoutes() {
             <Route path="staff" element={<Staff />} />
             <Route path="organisation" element={<OrgUnits />} />
             <Route path="imports" element={<CsvImport />} />
+            <Route path="imports/:jobId" element={<ImportDetail />} />
+            <Route path="ingestion/:jobId" element={<ImportDetail />} />
             <Route path="data-governance" element={<DataGovernance />} />
             <Route path="privacy-tools" element={<PrivacyTools />} />
             <Route path="notifications" element={<Notifications />} />
@@ -40,6 +42,7 @@ export default function adminRoutes() {
             <Route path="reports" element={<Reports />} />
             <Route path="retention" element={<Retention />} />
             <Route path="connectors" element={<DataConnectors />} />
+            <Route path="ingestion" element={<DataIngestion />} />
             <Route path="admin" element={<AdminProfile />} />
             <Route path="grievances" element={<GrievanceList />} />
             <Route path="grievances/:id" element={<GrievanceDetail />} />

@@ -48,8 +48,10 @@ export const DataConnectors = lazy(() => import("../pages/admin/DataConnectors.j
 export const Notifications = lazy(() => import("../pages/admin/Operations.jsx").then((m) => ({ default: m.Notifications })));
 export const ErasureTasks = lazy(() => import("../pages/admin/Operations.jsx").then((m) => ({ default: m.ErasureTasks })));
 export const ComplianceJobs = lazy(() => import("../pages/admin/Operations.jsx").then((m) => ({ default: m.ComplianceJobs })));
-export const CsvImport = lazy(() => import("../pages/admin/Operations.jsx").then((m) => ({ default: m.CsvImport })));
+export const CsvImport = lazy(() => import("../pages/admin/StudentImport.jsx"));
 export const DataGovernance = lazy(() => import("../pages/admin/Advanced.jsx").then((m) => ({ default: m.DataGovernance })));
 export const PrivacyTools = lazy(() => import("../pages/admin/Advanced.jsx").then((m) => ({ default: m.PrivacyTools })));
 export const Training = lazy(() => import("../pages/admin/Training.jsx"));
 export const TrainingDetail = lazy(() => import("../pages/admin/TrainingDetail.jsx"));
+export const DataIngestion = lazy(() => import("../pages/admin/DataIngestion.jsx"));
+export const ImportDetail = lazy(() => import("../pages/admin/ImportDetail.jsx"));

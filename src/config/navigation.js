@@ -5,10 +5,6 @@ const ALL_ADMIN_SECTIONS = [
             { to: "/dashboard", label: "Dashboard", icon: "grid", tone: "indigo", end: true },
             { to: "/dashboard/my-tasks", label: "My Tasks", icon: "clipboardCheck", tone: "violet", alert: "task" },
             { to: "/dashboard/notifications", label: "Notifications", icon: "bell", tone: "sky" },
-            { to: "/dashboard/data-governance", label: "Data governance", icon: "shield", tone: "teal", perm: ["DataSource.View"] },
-            { to: "/dashboard/privacy-tools", label: "Privacy tools", icon: "key", tone: "indigo", perm: ["Audit.View"] },
-            { to: "/dashboard/erasure-tasks", label: "Erasure tasks", icon: "trash", tone: "orange", perm: ["ComplianceJob.View"] },
-            { to: "/dashboard/compliance-jobs", label: "Compliance jobs", icon: "tasks", tone: "violet", perm: ["ComplianceJob.View"] },
             { to: "/dashboard/reports", label: "Reports", icon: "barChart", tone: "teal", perm: ["Audit.View"] },
         ],
     },
@@ -26,7 +22,9 @@ const ALL_ADMIN_SECTIONS = [
     },
     {
         label: "Rights Requests",
-        items: [{ to: "/dashboard/rights-requests", label: "Rights Requests", icon: "inbox", tone: "blue", alert: "rights", perm: ["PrivacyRequest.View"] }],
+        items: [
+            { to: "/dashboard/rights-requests", label: "Rights Requests", icon: "inbox", tone: "blue", alert: "rights", perm: ["PrivacyRequest.View"] },
+        ],
     },
     {
         label: "Governance",
@@ -36,9 +34,23 @@ const ALL_ADMIN_SECTIONS = [
             { to: "/dashboard/dpia", label: "DPIA", icon: "fileSearch", tone: "violet", alert: "dpia", perm: ["DPIA.View"] },
             { to: "/dashboard/vendors", label: "Vendors", icon: "shieldCheck", tone: "blue", perm: ["Vendor.View"] },
             { to: "/dashboard/training", label: "Privacy training", icon: "book", tone: "blue", perm: ["Training.View"] },
-            { to: "/dashboard/retention", label: "Retention & erasure", icon: "archive", tone: "orange", alert: "erasure", perm: ["RetentionPolicy.View"] },
+        ],
+    },
+    {
+        label: "Data Management",
+        items: [
+            { to: "/dashboard/data-governance", label: "Data governance", icon: "shield", tone: "teal", perm: ["DataSource.View"] },
             { to: "/dashboard/connectors", label: "Data connectors", icon: "link", tone: "sky", perm: ["RetentionPolicy.View"] },
+            { to: "/dashboard/retention", label: "Retention & erasure", icon: "archive", tone: "orange", alert: "erasure", perm: ["RetentionPolicy.View"] },
+            { to: "/dashboard/erasure-tasks", label: "Erasure tasks", icon: "trash", tone: "orange", perm: ["ComplianceJob.View"] },
+            { to: "/dashboard/privacy-tools", label: "Privacy tools", icon: "key", tone: "indigo", perm: ["Audit.View"] },
+        ],
+    },
+    {
+        label: "Compliance",
+        items: [
             { to: "/dashboard/checklist", label: "Compliance checklist", icon: "checklist", tone: "green", perm: ["Audit.View"] },
+            { to: "/dashboard/compliance-jobs", label: "Compliance jobs", icon: "tasks", tone: "violet", perm: ["ComplianceJob.View"] },
             { to: "/dashboard/rules", label: "Rules & Acts", icon: "book", tone: "indigo" },
             { to: "/dashboard/audit", label: "Audit trail", icon: "history", tone: "teal", perm: ["Audit.View"] },
         ],
@@ -50,6 +62,7 @@ const ALL_ADMIN_SECTIONS = [
             { to: "/dashboard/staff", label: "Faculty & staff", icon: "users", tone: "violet", perm: ["Users.View"] },
             { to: "/dashboard/organisation", label: "Campuses & departments", icon: "building", tone: "sky", perm: ["OrgUnit.View"] },
             { to: "/dashboard/imports", label: "Student import", icon: "upload", tone: "teal", perm: ["Ingestion.View"] },
+            { to: "/dashboard/ingestion", label: "Data ingestion", icon: "link", tone: "sky", perm: ["Ingestion.View"] },
             { to: "/dashboard/roles", label: "Roles & permissions", icon: "key", tone: "amber", perm: ["Roles.Manage", "Roles.View"] },
             { to: "/dashboard/admin", label: "My profile", icon: "user", tone: "pink", profile: true },
         ],

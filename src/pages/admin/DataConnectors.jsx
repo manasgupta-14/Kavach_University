@@ -1,3 +1,4 @@
+import { ApprovalTab, ErasureTasksTab, SchemaSyncTab } from "../../components/admin/sync/ConnectorExtraTabs.jsx";
 import { useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import Alert from "../../components/shared/Alert.jsx";
@@ -9,16 +10,19 @@ import MappingsTab from "../../components/admin/connector/MappingsTab.jsx";
 import { useDataSources } from "../../components/admin/connector/helpers.js";
 
 const TABS = [
-    ["jobs", "Compliance jobs"],
     ["sources", "Data sources"],
     ["mappings", "Field mappings"],
+    ["approval", "Mapping approval"],
+    ["schema", "Schema sync"],
     ["identity", "Identity links"],
     ["holds", "Legal holds"],
+    ["jobs", "Compliance jobs"],
+    ["erasure", "Erasure tasks"],
 ];
 
 export default function DataConnectors() {
     const { query = "" } = useOutletContext() || {};
-    const [tab, setTab] = useState("jobs");
+    const [tab, setTab] = useState("sources");
     const sources = useDataSources();
 
     return (
@@ -43,6 +47,9 @@ export default function DataConnectors() {
             {tab === "mappings" && <MappingsTab sources={sources} query={query} />}
             {tab === "identity" && <IdentityTab sources={sources} />}
             {tab === "holds" && <LegalHoldsTab sources={sources} query={query} />}
+            {tab === "approval" && <ApprovalTab sources={sources} />}
+            {tab === "schema" && <SchemaSyncTab sources={sources} />}
+            {tab === "erasure" && <ErasureTasksTab />}
         </div>
     );
 }
